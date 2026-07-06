@@ -14,7 +14,7 @@
             Price = price;
             Quantity = quantity;
         }
-        public bool validate()
+        public bool Validate()
         {
             if (string.IsNullOrWhiteSpace(Name))
             {

@@ -1,7 +1,10 @@
 ﻿using System.Linq;
+using OOP_Day01.Helpers;
+using OOP_Day01.Interfaces;
 using OOP_Day01.Models;
+using OOP_Day01.Services;
 
-List<Product> products = new List<Product>();
+IProductService service = new ProductService();
 
 while (true)
 {
@@ -13,44 +16,39 @@ while (true)
     Console.WriteLine("5. Delete Product");
     Console.WriteLine("6. Low Stock Products");
     Console.WriteLine("0. Exit");
-    Console.Write("Choose: ");
 
-    int choice = int.Parse(Console.ReadLine());
+    int choice = MenuHelper.ReadInt("Choose: ");
 
     switch (choice)
     {
         case 1:
-            Console.Write("Id: ");
-            int id = int.Parse(Console.ReadLine());
+        {
+            int id = MenuHelper.ReadInt("Id: ");
 
-            Product exist = products.Find(p => p.Id == id);
-
-            if (exist != null)
+            if (service.GetById(id) != null)
             {
                 Console.WriteLine("Product Id already exists.");
                 break;
             }
 
-            Console.Write("Name: ");
-            string name = Console.ReadLine();
+            string name = MenuHelper.ReadString("Name: ");
+            decimal price = MenuHelper.ReadDecimal("Price: ");
+            int quantity = MenuHelper.ReadInt("Quantity: ");
 
-            Console.Write("Price: ");
-            decimal price = decimal.Parse(Console.ReadLine());
+            Product product = new Product(id, name, price, quantity);
 
-            Console.Write("Quantity: ");
-            int quantity = int.Parse(Console.ReadLine());
-
-            Product newProduct = new Product(id, name, price, quantity);
-
-            if (newProduct.validate())
+            if (product.Validate())
             {
-                products.Add(newProduct);
+                service.Add(product);
                 Console.WriteLine("Product added successfully.");
             }
 
             break;
+        }
 
         case 2:
+        {
+            List<Product> products = service.GetAll();
 
             if (products.Count == 0)
             {
@@ -64,14 +62,15 @@ while (true)
             }
 
             break;
+        }
 
         case 3:
+        {
+            string keyword = MenuHelper.ReadString("Enter product name: ");
 
-            Console.Write("Enter product name: ");
-            string keyword = Console.ReadLine();
-
-            var result = products.Where(p =>
-                p.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+            var result = service.GetAll()
+                                .Where(p => p.Name.Contains(keyword,
+                                StringComparison.OrdinalIgnoreCase));
 
             if (!result.Any())
             {
@@ -86,15 +85,15 @@ while (true)
             }
 
             break;
+        }
 
         case 4:
+        {
+            int id = MenuHelper.ReadInt("Enter Product Id: ");
 
-            Console.Write("Enter Product Id: ");
-            int updateId = int.Parse(Console.ReadLine());
+            Product product = service.GetById(id);
 
-            Product updateProduct = products.Find(p => p.Id == updateId);
-
-            if (updateProduct == null)
+            if (product == null)
             {
                 Console.WriteLine("Product not found.");
                 break;
@@ -102,50 +101,52 @@ while (true)
 
             Console.WriteLine("1. Update Price");
             Console.WriteLine("2. Update Quantity");
-            Console.Write("Choose: ");
 
-            int updateChoice = int.Parse(Console.ReadLine());
+            int option = MenuHelper.ReadInt("Choose: ");
 
-            if (updateChoice == 1)
+            if (option == 1)
             {
-                Console.Write("New Price: ");
-                updateProduct.Price = decimal.Parse(Console.ReadLine());
+                product.Price = MenuHelper.ReadDecimal("New Price: ");
             }
-            else if (updateChoice == 2)
+            else if (option == 2)
             {
-                Console.Write("New Quantity: ");
-                updateProduct.Quantity = int.Parse(Console.ReadLine());
+                product.Quantity = MenuHelper.ReadInt("New Quantity: ");
             }
+            else
+            {
+                Console.WriteLine("Invalid choice.");
+                break;
+            }
+
+            service.Update(product);
 
             Console.WriteLine("Updated successfully.");
-
             break;
+        }
 
         case 5:
+        {
+            int id = MenuHelper.ReadInt("Enter Product Id: ");
 
-            Console.Write("Enter Product Id: ");
-            int deleteId = int.Parse(Console.ReadLine());
-
-            Product deleteProduct = products.Find(p => p.Id == deleteId);
-
-            if (deleteProduct == null)
+            if (service.GetById(id) == null)
             {
                 Console.WriteLine("Product not found.");
             }
             else
             {
-                products.Remove(deleteProduct);
+                service.Delete(id);
                 Console.WriteLine("Deleted successfully.");
             }
 
             break;
+        }
 
         case 6:
+        {
+            int limit = MenuHelper.ReadInt("Enter stock limit: ");
 
-            Console.Write("Enter stock limit: ");
-            int limit = int.Parse(Console.ReadLine());
-
-            var lowStock = products.Where(p => p.Quantity < limit);
+            var lowStock = service.GetAll()
+                                  .Where(p => p.Quantity < limit);
 
             if (!lowStock.Any())
             {
@@ -160,6 +161,7 @@ while (true)
             }
 
             break;
+        }
 
         case 0:
             return;
@@ -168,4 +170,7 @@ while (true)
             Console.WriteLine("Invalid choice.");
             break;
     }
+
+    MenuHelper.Pause();
+    MenuHelper.Clear();
 }
