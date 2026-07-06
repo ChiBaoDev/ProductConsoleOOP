@@ -43,4 +43,15 @@ public class ProductService : IProductService
             products.Remove(product);
         }
     }
+    public decimal GetTotalInventoryValue()
+{
+    decimal total = 0;
+
+    foreach (var product in products)
+    {
+        total += product.Price * product.Quantity;
+    }
+
+    return total;
+}
 }

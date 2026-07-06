@@ -12,4 +12,6 @@ public interface IProductService
     void Update(Product product);
 
     void Delete(int id);
+
+    decimal GetTotalInventoryValue();
 }

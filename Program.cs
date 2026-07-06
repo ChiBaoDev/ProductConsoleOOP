@@ -15,6 +15,7 @@ while (true)
     Console.WriteLine("4. Update Product");
     Console.WriteLine("5. Delete Product");
     Console.WriteLine("6. Low Stock Products");
+    Console.WriteLine("7. Total Inventory Value");
     Console.WriteLine("0. Exit");
 
     int choice = MenuHelper.ReadInt("Choose: ");
@@ -162,7 +163,12 @@ while (true)
 
             break;
         }
-
+        case 7:
+        {
+            decimal totalValue = service.GetTotalInventoryValue();
+            Console.WriteLine($"Total Inventory Value: {totalValue:C}");
+            break;
+        }
         case 0:
             return;
 
