@@ -1,0 +1,4 @@
+C:\Users\Bao\OneDrive\Máy tính\ProductConsoleOOP\OOP-Day01\obj\Debug\net10.0\OOP-Day01.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Bao\OneDrive\Máy tính\ProductConsoleOOP\OOP-Day01\obj\Debug\net10.0\OOP-Day01.AssemblyInfoInputs.cache
+C:\Users\Bao\OneDrive\Máy tính\ProductConsoleOOP\OOP-Day01\obj\Debug\net10.0\OOP-Day01.AssemblyInfo.cs
+C:\Users\Bao\OneDrive\Máy tính\ProductConsoleOOP\OOP-Day01\obj\Debug\net10.0\OOP-Day01.csproj.CoreCompileInputs.cache
