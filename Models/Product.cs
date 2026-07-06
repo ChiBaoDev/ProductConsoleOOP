@@ -14,9 +14,50 @@
             Price = price;
             Quantity = quantity;
         }
-
+        public bool validate()
+        {
+            if (string.IsNullOrWhiteSpace(Name))
+            {
+                Console.WriteLine("Product name cannot be empty.");
+                return false;
+            }
+            if (Price < 0)
+            {
+                Console.WriteLine("Product price cannot be negative.");
+                return false;
+            }
+            if (Quantity < 0)
+            {
+                Console.WriteLine("Product quantity cannot be negative.");
+                return false;
+            }
+            return true;
+        }
         public decimal GetTotalValue()
         {
             return Price * Quantity;
+        }
+        public void IncreaseStock (int amount)
+        {
+            if (amount < 0)
+            {
+                Console.WriteLine("Amount to increase cannot be negative.");
+                return;
+            }
+            Quantity += amount;
+        }
+        public void DecreaseStock(int amount)
+        {
+            if (amount < 0)
+            {
+                Console.WriteLine("Amount to decrease cannot be negative.");
+                return;
+            }
+            if (amount > Quantity)
+            {
+                Console.WriteLine("Not enough stock to decrease by the specified amount.");
+                return;
+            }
+            Quantity -= amount;
         }
     }
